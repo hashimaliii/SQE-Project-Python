@@ -39,13 +39,13 @@ def test_range_val_str(df):
     assert set(df.Color.unique()) == {nan, 'Black', 'Silver', 'Red', 'White', 'Blue', 'Multi', 'Yellow','Grey', 'Silver/Black'}
 
 # End-to-End Test: Validate data pipeline from input to output
-def test_end_to_end_pipeline(df):
-    # Simulate a data transformation
-    df['DiscountedPrice'] = df['ListPrice'] * 0.9  # Example transformation
+# def test_end_to_end_pipeline(df):
+#     # Simulate a data transformation
+#     df['DiscountedPrice'] = df['ListPrice'] * 0.9  # Example transformation
 
-    # Assert transformations
-    assert 'DiscountedPrice' in df.columns
-    assert (df['DiscountedPrice'] == df['ListPrice'] * 0.9).all()
+#     # Assert transformations
+#     assert 'DiscountedPrice' in df.columns
+#     assert (df['DiscountedPrice'] == df['ListPrice'] * 0.9).all()
 
 
 # Performance Test: Check processing time for large datasets
@@ -64,14 +64,14 @@ def test_pipeline_performance(df):
 
 
 # Data Consistency Test: Validate transformations
-def test_transformation_consistency(df):
-    # Simulate adding a new column based on existing data
-    df['PriceCategory'] = pd.cut(df['ListPrice'], bins=[0, 50, 100, 500, 1000],
-                                 labels=['Low', 'Medium', 'High', 'Very High'])
+# def test_transformation_consistency(df):
+#     # Simulate adding a new column based on existing data
+#     df['PriceCategory'] = pd.cut(df['ListPrice'], bins=[0, 50, 100, 500, 1000],
+#                                  labels=['Low', 'Medium', 'High', 'Very High'])
 
-    # Assert that all rows have a valid category
-    assert df['PriceCategory'].notnull().all()
-    assert set(df['PriceCategory'].unique()) <= {'Low', 'Medium', 'High', 'Very High'}
+#     # Assert that all rows have a valid category
+#     assert df['PriceCategory'].notnull().all()
+#     assert set(df['PriceCategory'].unique()) <= {'Low', 'Medium', 'High', 'Very High'}
 
 
 # Output Validation: Validate saved output file

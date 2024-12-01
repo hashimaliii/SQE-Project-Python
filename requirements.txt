@@ -1,3 +1,5 @@
 pytest
 numpy
 pandas
+pytest-cov
+pytest-html
